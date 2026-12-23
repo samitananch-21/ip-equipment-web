@@ -1,0 +1,25 @@
+{
+  "name": "ip-equipment-web-continue",
+  "version": "1.0.0",
+  "description": "",
+  "main": "js/app.js",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samitananch-21/ip-equipment-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/samitananch-21/ip-equipment-web/issues"
+  },
+  "homepage": "https://github.com/samitananch-21/ip-equipment-web#readme"
+}
