@@ -1,16 +1,4 @@
-class EquipmentService {
-    url;
-    constructor(url) {
-        this.url = url;
-    }
-    async getAll() {
-        const response = await fetch(this.url);
-        if (!response.ok) {
-            throw new Error(`โหลดข้อมูลไม่สำเร็จ (HTTP ${response.status})`);
-        }
-        return response.json();
-    }
-}
+import { EquipmentService } from "./equipment-service.js";
 const service = new EquipmentService("data/equipment.json");
 let equipments = [];
 const grid = document.querySelector("#card-grid");
@@ -26,15 +14,13 @@ function showMessage(text, isError = false) {
 }
 async function loadEquipments() {
     showMessage("กำลังโหลด...");
-    try {
-        equipments = await service.getAll();
-        return true;
-    }
-    catch (error) {
-        const text = error instanceof Error ? error.message : String(error);
-        showMessage(text, true);
+    const result = await service.getAll();
+    if (result.error !== null || result.data === null) {
+        showMessage(result.error ?? "ไม่พบข้อมูล", true);
         return false;
     }
+    equipments = result.data;
+    return true;
 }
 function createCard(item) {
     const card = document.createElement("article");
@@ -117,4 +103,3 @@ async function start() {
     applyFilters();
 }
 start();
-export {};
