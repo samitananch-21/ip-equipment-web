@@ -35,4 +35,15 @@ function render(list) {
   grid.replaceChildren(...cards);
 }
 
-render(equipments);
+const searchInput = document.querySelector("#search");
+
+function applyFilters() {
+  const keyword = searchInput.value.trim().toLowerCase();
+  const result = equipments.filter((item) =>
+    item.name.toLowerCase().includes(keyword),
+  );
+  render(result);
+}
+
+searchInput.addEventListener("input", applyFilters);
+applyFilters();
